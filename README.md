@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Anshmamgain/inboxkiln/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/Anshmamgain/inboxkiln/tests.yml?style=flat-square&label=tests"></a>
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-FF5A1F?style=flat-square">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-16110D?style=flat-square&logo=python&logoColor=white">
   <img alt="Runs in Claude Code" src="https://img.shields.io/badge/runs%20in-Claude%20Code-D97757?style=flat-square">

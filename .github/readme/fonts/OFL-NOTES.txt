@@ -1,0 +1,4 @@
+Font in this folder, under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- bricolage.woff2: Bricolage Grotesque (Copyright 2022 The Bricolage Grotesque Project Authors,
+  https://github.com/ateliertriay/bricolage).
+The SVGs in .github/assets/ embed small subsets of it.

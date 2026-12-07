@@ -1,0 +1,2 @@
+cryptography>=42   # signs the service-account token for domain-wide delegation
+certifi>=2024.2    # optional: root certificates for Python builds that lack them

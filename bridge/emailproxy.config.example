@@ -1,0 +1,32 @@
+# emailproxy config for a domain-wide-delegation mail bridge.
+# Inboxkiln appends one [address] block per inbox (python3 kiln.py bridge add <email>).
+# NEVER add permission_url to a block: with it, a wrong password resets the token and any password works.
+[Server setup]
+
+[IMAP-993]
+server_address = imap.gmail.com
+server_port = 993
+local_address = 0.0.0.0
+local_certificate_path = /opt/mailbridge/tls/cert.crt
+local_key_path = /opt/mailbridge/tls/cert.key
+
+[SMTP-465]
+server_address = smtp.gmail.com
+server_port = 465
+local_address = 0.0.0.0
+local_certificate_path = /opt/mailbridge/tls/cert.crt
+local_key_path = /opt/mailbridge/tls/cert.key
+
+[Account setup]
+
+# Example block (Inboxkiln writes these for you):
+# [alex@getacme.example]
+# token_url = https://oauth2.googleapis.com/token
+# oauth2_scope = https://mail.google.com/
+# oauth2_flow = service_account
+# client_id = file
+# client_secret = /opt/mailbridge/sa.json
+
+[emailproxy]
+delete_account_token_on_password_error = False
+allow_catch_all_accounts = False

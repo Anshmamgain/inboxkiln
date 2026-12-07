@@ -1,0 +1,14 @@
+#!/bin/sh
+# Copy Caddy's Let's Encrypt certificate for the bridge host into the bridge; restart only if it changed.
+# Cron (install.sh adds it): 17 4 * * * root /usr/local/bin/mailbridge-cert
+HOST=mail.example.com
+RUNAS=ubuntu
+S=/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/$HOST
+D=/opt/mailbridge/tls
+[ -s "$S/$HOST.crt" ] || exit 1
+mkdir -p $D
+if ! cmp -s "$S/$HOST.crt" $D/cert.crt; then
+  install -o $RUNAS -g $RUNAS -m 600 "$S/$HOST.crt" $D/cert.crt
+  install -o $RUNAS -g $RUNAS -m 600 "$S/$HOST.key" $D/cert.key
+  systemctl try-restart mailbridge || true
+fi

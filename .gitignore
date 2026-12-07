@@ -1,0 +1,18 @@
+# your build: never commit any of it
+config.json
+*.csv
+.env
+.env.*
+!.env.example
+sa.json
+*-sa.json
+*.pem
+*.key
+token-cache.config
+emailproxy.config
+dkim/
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store

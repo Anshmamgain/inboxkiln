@@ -1,0 +1,73 @@
+{
+  "_readme": "Copy to config.json (git-ignored) and replace every .example value. docs/config.md explains each key.",
+
+  "sender": {
+    "first_name": "Alex",
+    "last_name": "Rivera",
+    "locals": ["alex", "alex.r", "arivera", "rivera", "hello"],
+    "inboxes_per_domain": 4
+  },
+
+  "tenants": [
+    {
+      "name": "t1",
+      "primary_domain": "acmehq.example",
+      "admin_email": "admin@acmehq.example",
+      "sending_domains": ["getacme.example", "tryacme.example", "joinacme.example", "acmeteam.example"],
+      "max_users": 20,
+      "skip": []
+    }
+  ],
+
+  "dns": {
+    "ttl": 60,
+    "dmarc_policy": "none",
+    "dmarc_rua": "dmarc@acmehq.example"
+  },
+
+  "spaceship": {
+    "registrant_contact_id": "",
+    "years": 1,
+    "auto_renew": false,
+    "privacy": "high"
+  },
+
+  "google": {
+    "sa_key_file": "~/.config/inboxkiln/sa.json",
+    "token_command": ""
+  },
+
+  "bridge": {
+    "host": "mail.acmehq.example",
+    "ssh": "ubuntu@mail.acmehq.example",
+    "config_path": "/opt/mailbridge/emailproxy.config",
+    "cache_path": "/opt/mailbridge/token-cache.config",
+    "service": "mailbridge",
+    "sa_key_path": "/opt/mailbridge/sa.json",
+    "probe_rcpt": "admin@acmehq.example"
+  },
+
+  "instantly": {
+    "daily_limit": 5,
+    "sending_gap": 10,
+    "slow_ramp": true,
+    "warmup": {"limit": 10, "increment": "1", "reply_rate": 30}
+  },
+
+  "creation": {
+    "gap_min_minutes": 40,
+    "gap_max_minutes": 60
+  },
+
+  "prices": {
+    "domain_year": 10.0,
+    "seat_month": 7.0,
+    "bridge_month": 12.0,
+    "instantly_month": 0.0
+  },
+
+  "paths": {
+    "state_dir": "~/.config/inboxkiln",
+    "env_file": "~/.config/inboxkiln/.env"
+  }
+}
